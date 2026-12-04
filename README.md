@@ -8,11 +8,11 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=flat&logo=PyTorch&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Active-success.svg)
 
-## 📌 Architectural Overview & Analysis
+## 📌 Architecture Overview
 
-Welcome to the **Real-Time Threat Detection System**, an AI-powered surveillance anomaly detection system built strictly with modern computer vision standards. 
+**Real-Time Threat Detection System** detects dangerous hand–object interactions in a live video stream. Plain object detection raises an alarm whenever a knife or hammer is merely visible; this system raises a threat only when a hand is actually close to a dangerous object.
 
-As a Senior Software Engineer analyzing this project, here is an anatomical breakdown of its robust and modular design:
+Key design decisions:
 
 1. **Modular Architecture**: The codebase is cleanly decoupled into `modules/`, `utils/`, and a primary execution layer (`main.py`). This allows individual components like `HandTracker` or `ObjectDetector` to be scaled, tested, or swapped seamlessly without breaking the monolithic structure.
 2. **Multi-Model Concurrency**: The system intelligently runs two separate YOLOv8 models (`yolov8s` robust COCO pre-trained base model & a custom-trained model for edge-cases like the *hammer*) concurrently.
